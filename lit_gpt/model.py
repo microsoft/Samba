@@ -577,6 +577,7 @@ class CausalSelfAttention(nn.Module):
         
         if (
             FlashAttention2Available
+            and getattr(torch.version, "hip", None) is None
             and mask is None
             and q.device.type == "cuda"
             and q.dtype in (torch.float16, torch.bfloat16)
